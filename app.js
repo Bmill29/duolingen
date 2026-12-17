@@ -91,7 +91,8 @@ function quiz(){
     if(!mode && checkDay())return quiz();
     if(q.selection!==null)return;
     q.selection=q.options[i];
-    if(q.selection===id){q.score++;xp+=10;celebrate()}
+    if(q.selection===id)q.score++;
+    record(id,q.selection===id);
     feedback();save();
   });
   $("next").onclick=()=>{
@@ -164,7 +165,7 @@ function search(){
     if(words.some(w=>w[1]===guess)){
       found.add(guess);indices.forEach(j=>marked.add(j));
       $("hint").textContent="Found "+guess+"!";
-      if(found.size===4)celebrate();
+      if(found.size===4)record(null,true);
     }else $("hint").textContent="Try another row or column.";
     start=null;update();
   });
@@ -180,7 +181,7 @@ modes.forEach((label,i)=>{
   button.textContent=label;button.onclick=()=>openMode(i);
   document.querySelector("nav").append(button);
 });
-document.addEventListener("visibilitychange",()=>{if(!document.hidden && checkDay() && !mode)quiz()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden && checkDay() && !mode && !tab)quiz()});
 checkDay();save();openMode(0);
 
 
@@ -200,3 +201,4 @@ document.addEventListener("click",event=>{
   if(!button || motion.matches || button.matches(".card,.pal,.correct,.wrong"))return;
   button.animate([{scale:".93"},{scale:"1.04",offset:.58},{scale:"1"}],{duration:275,easing:"ease-out"});
 });
+
