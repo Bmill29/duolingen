@@ -11,8 +11,9 @@ function streak(){
 }
 function persist(){
   try{localStorage.duolingenProfile=JSON.stringify(state)}catch{}
-  $("streak").textContent="🔥 "+streak();
-  document.documentElement.classList.toggle("dark",state.dark);
+  rollNumber($("streak"),streak(),"🔥 ");
+  document.documentElement.classList.toggle("night",state.dark);
+  $("shell").classList.toggle("dark",state.dark);
   $("gear").textContent=state.gear;
 }
 document.querySelector(".pal").insertAdjacentHTML("beforeend",'<span id="gear"></span>');
@@ -165,6 +166,8 @@ function profile(){
  for(const [label,ok] of [["First 10 XP",xp>=10],["Three-day streak",streak()>=3],["Path complete",state.level>=7],["500 XP",xp>=500]]){
    $("badges").insertAdjacentHTML("beforeend",'<div class=line>'+label+"<span>"+(ok?"✓ Earned":"Locked")+"</span></div>");
  }
- menu([["dark","Dark mode"],["sound","Sound effects"],["haptic","Haptics"]].map(([key,title])=>[state[key]?"✓":"–",title,state[key]?"On":"Off",()=>{state[key]=!state[key];persist();profile()}]));
+ menu([["dark","Dark mode"],["sound","Sound effects"],["haptic","Haptics"]].map(([key,title])=>[state[key]?"✓":"–",title,state[key]?"On":"Off",event=>switchSetting(key,event.currentTarget)]));
 }
 go(0);
+
+

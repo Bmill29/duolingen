@@ -8,7 +8,7 @@ try {
   daily=JSON.parse(localStorage.duolingenDay||"null");
 } catch {}
 function save(){
-  $("xp").textContent="★ "+xp+" XP";
+  rollNumber($("xp"),xp,"★ "," XP");
   try {
     localStorage.duolingenXP=xp;
     localStorage.duolingenDay=JSON.stringify(daily);
@@ -37,7 +37,7 @@ const endless=round(shuffle(ids));
 const cards=shuffle(ids);
 let cardIndex=0,reverse=false;
 function draw(title,sub,html){
-  $("title").textContent=title;
+  decodeTitle(title);
   $("sub").textContent=sub;
   view.innerHTML=html;
   if(!motion.matches)view.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:270,easing:"ease-out"});
@@ -201,4 +201,5 @@ document.addEventListener("click",event=>{
   if(!button || motion.matches || button.matches(".card,.pal,.correct,.wrong"))return;
   button.animate([{scale:".93"},{scale:"1.04",offset:.58},{scale:"1"}],{duration:275,easing:"ease-out"});
 });
+
 
