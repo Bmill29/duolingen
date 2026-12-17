@@ -44,9 +44,11 @@ function draw(title,sub,html){
 }
 function celebrate(){
   if(motion.matches)return;
+  bounce(document.querySelector(".pal img"));
+  $("xp").animate([{transform:"scale(1)"},{transform:"scale(1.22) rotate(5deg)"},{transform:"scale(1)"}],390);
   for(let i=0;i<20;i++){
     const dot=document.createElement("i");
-    dot.style.cssText="position:fixed;pointer-events:none;top:43%;left:50%;width:7px;height:11px;border-radius:3px;background:"+["#8260e1","#ffab4a","#42d6a4"][i%3];
+    dot.style.cssText="position:fixed;pointer-events:none;top:43%;left:50%;width:7px;height:11px;border-radius:3px;background:"+["#ff7951","#ffab4a","#42d6a4"][i%3];
     document.body.append(dot);
     const x=Math.random()*360-180;
     dot.animate([{transform:"scale(0)"},{transform:"translate("+x+"px,-"+(50+Math.random()*140)+"px) rotate(170deg)",offset:.38},{transform:"translate("+x*1.3+"px,180px) rotate(510deg)",opacity:0}],{duration:900+Math.random()*300}).onfinish=()=>dot.remove();
@@ -169,6 +171,7 @@ function search(){
 }
 function openMode(index){
   mode=index;
+  document.querySelector("nav").style.setProperty("--page",index);
   document.querySelectorAll("nav button").forEach((b,i)=>b.setAttribute("aria-pressed",i===mode));
   [quiz,quiz,flash,search][mode]();
 }
@@ -179,3 +182,21 @@ modes.forEach((label,i)=>{
 });
 document.addEventListener("visibilitychange",()=>{if(!document.hidden && checkDay() && !mode)quiz()});
 checkDay();save();openMode(0);
+
+
+function bounce(fox){
+  if(motion.matches)return;
+  fox.animate([
+    {transform:"scale(1)"},
+    {transform:"scale(1.06,.9)",offset:.2},
+    {transform:"translateY(-10%) rotate(9deg)",offset:.52},
+    {transform:"scale(1.04,.96)",offset:.85},
+    {transform:"none"}
+  ],{duration:520,easing:"ease-out"});
+}
+document.querySelector(".pal").onclick=()=>bounce(document.querySelector(".pal img"));
+document.addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(!button || motion.matches || button.matches(".card,.pal,.correct,.wrong"))return;
+  button.animate([{scale:".93"},{scale:"1.04",offset:.58},{scale:"1"}],{duration:275,easing:"ease-out"});
+});

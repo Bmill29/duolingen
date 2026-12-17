@@ -48,3 +48,37 @@ input{width:100%;background:#f5f3fb;margin-bottom:12px}
 @media(max-width:600px){header{height:70px}.banner{padding:22px 17px}.sky{right:-40px;height:90%}.pal{height:68%;right:4%}h1{font-size:25px}#sub{font-size:12px}nav{margin:15px 0}nav button{font-size:12px}section{padding:18px}.choices{grid-template-columns:1fr;gap:12px}.choices button{padding:11px 13px}.row{margin-bottom:20px}h2{margin-bottom:22px}}
 @media(max-width:380px){.sky{right:-60px}.pal{height:56%}nav button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Mint, ink and paper */
+body{background:#faf9f3;color:#163039}
+header strong{display:block;font:900 29px/1 system-ui;letter-spacing:-1.7px}
+strong span{color:#dc5d28}
+#xp{background:#ffe39a;color:#503609;border:1px solid #efcf77}
+.banner{background:#75e4c2;color:#142f36;border-radius:24px;padding:34px 28px}
+.banner small,#sub{color:#21554c}
+.banner small{font-weight:850;letter-spacing:2px}
+.banner h1{font-weight:850}
+.pal{right:4%;bottom:-10px;height:99%;padding:0;background:none;border-radius:0;z-index:0;animation:none}
+.pal img{display:block;height:100%;transform-origin:50% 95%;animation:peek 6s infinite}
+@keyframes peek{0%,72%,100%{transform:rotate(0)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+nav{position:relative;background:#eaece5;isolation:isolate;gap:0}
+nav:before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/4);border-radius:13px;background:#18363a;transform:translateX(calc(100% * var(--page,0)));transition:transform .4s cubic-bezier(.22,1.35,.38,1);z-index:-1}
+nav button{color:#4e5c5c;transition:color .23s,transform .18s}
+nav [aria-pressed=true]{background:transparent;color:#fff;box-shadow:none}
+section{border-color:#e3e5dc;box-shadow:0 6px 0 #eeeee5}
+small,p{color:#526767}
+progress,b,.grid button,input{background:#edf2ec;color:#46625b}
+progress::-webkit-progress-bar{background:#e7eee9}
+progress::-webkit-progress-value{background:#2db78c}
+.choices button,.outline{border-color:#dce3de;box-shadow:0 3px #dce3de}
+.primary{background:#17383a;box-shadow:0 4px #081f22}
+.primary:disabled{background:#f0f2ec;color:#657371}
+.card{background:#e0f7ec;color:#16483d}
+.line span:last-child{color:#226e5a}
+.grid .selected{background:#17383a}
+button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline-color:#e37032}
+@media(hover:hover){.choices button:enabled:hover{background:#edfcf6;border-color:#53bd9d}}
+@media(max-width:600px){.banner{padding:21px 16px}.pal{height:90%;right:1%;bottom:-4px}}
+@media(max-width:360px){.pal{height:75%}.banner h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){nav:before{transition:none}}

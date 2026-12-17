@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 145">
-<path fill="#ff894c" stroke="#522d42" stroke-width="5" stroke-linejoin="round" d="M22 74Q8 4 23 9Q42 15 59 34Q81 28 101 34Q132 4 139 10Q147 18 138 74L153 93Q133 134 80 138Q27 134 7 93Z"/>
-<path fill="#933d40" d="M29 28L47 43 31 57ZM131 28L113 43 129 57Z"/>
-<path fill="#fff1cf" d="M12 94Q28 63 55 84L80 102 105 84Q132 63 148 94Q125 132 80 135Q35 131 12 94"/>
-<g fill="#402337"><ellipse cx="53" cy="76" rx="7" ry="10"/><ellipse cx="107" cy="76" rx="7" ry="10"/><path d="M69 95Q80 89 91 95Q89 104 80 105Q71 104 69 95"/></g>
-<path fill="none" stroke="#402337" stroke-width="4" stroke-linecap="round" d="M68 108Q80 119 92 108"/><path stroke="#fa927d" stroke-width="7" stroke-linecap="round" d="M33 93h9m76 0h9"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M54 72h1m53 0h1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+
+<g transform="rotate(-8 256 256)">
+<path fill="#163039" d="M108 512Q118 393 250 378Q396 389 413 512L396 580H82Z"/>
+<path fill="#ff843a" stroke="#163039" stroke-width="15" stroke-linejoin="round" d="M72 249Q50 154 74 65Q87 34 174 136Q253 113 330 137Q425 35 437 72Q458 173 435 250L471 285L449 292L474 321Q416 421 257 432Q100 425 36 318L62 293L40 284Z"/>
+<path fill="#8d392a" d="M103 119Q93 157 105 212L151 162ZM408 119Q419 172 403 213L360 162Z"/>
+<path fill="#fff5db" d="M48 318Q107 259 185 299Q221 318 255 348Q361 240 463 321Q400 416 255 424Q117 418 48 318"/>
+<ellipse cx="170" cy="257" rx="36" ry="50" fill="#162d34"/>
+<circle cx="181" cy="239" r="12" fill="white"/>
+<path d="M305 265Q341 220 377 265" fill="none" stroke="#162d34" stroke-width="22" stroke-linecap="round"/>
+<path d="M219 317C221 299 291 299 293 317Q291 337 256 345Q220 337 219 317" fill="#162d34"/>
+<path d="M217 354Q251 376 285 351Q261 421 217 354" fill="#ed5871" stroke="#162d34" stroke-width="10" stroke-linejoin="round"/>
+<path d="M110 320h28m230 0h28" stroke="#ff8970" stroke-width="18" stroke-linecap="round"/>
+<path d="M178 434L251 455L338 432L272 520Z" fill="#ffce4f"/>
+</g><path fill="#fffbe5" d="M271 36Q274 77 313 79Q276 83 271 121Q267 85 229 79Q267 76 271 36"/>
+</svg>
+
